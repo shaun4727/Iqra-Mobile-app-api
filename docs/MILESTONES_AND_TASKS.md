@@ -5,7 +5,7 @@
   - *Acceptance Criteria:* Server starts cleanly (`pnpm dev`), `/health` returns `200 OK`, and TypeScript compiles with zero errors.
 - [x] **Task 0.2:** Set up PostgreSQL + Prisma ORM with the complete schema from `SCHEMA_AND_API.md` and run initial migration + seed script (creates default Admin account & InstitutionSetting).
   - *Acceptance Criteria:* `npx prisma migrate dev` succeeds and seed creates working Admin credentials.
-- [ ] **Task 0.3:** Implement Authentication (`POST /auth/login` using `userId` OR `phone` + `password`, JWT access/refresh tokens) and RBAC middleware (`requireRole`, `requirePermission` for teachers).
+- [x] **Task 0.3:** Implement Authentication (`POST /auth/login` using `userId` OR `phone` + `password`, JWT access/refresh tokens) and RBAC middleware (`requireRole`, `requirePermission` for teachers).
   - *Acceptance Criteria:* Admin, permitted Teacher, and Student login work; unauthorized role/permission requests return `403 Forbidden`.
 
 ## Milestone M1: Academic Setup, Digital Admission & Instant Slips
