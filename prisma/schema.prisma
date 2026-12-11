@@ -1,0 +1,368 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum InvoiceType {
+  ADMISSION
+  MONTHLY
+  EXAM
+  OTHER
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+enum PaymentMethod {
+  CASH
+  BKASH
+  NAGAD
+  BANK
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+enum DayOfWeek {
+  SAT
+  SUN
+  MON
+  TUE
+  WED
+  THU
+  FRI
+}
+
+enum SmsRecipientType {
+  GUARDIAN
+  TEACHER
+  PROMOTIONAL
+}
+
+enum SmsCategory {
+  ATTENDANCE
+  ADMISSION
+  NOTICE
+  PROMOTIONAL
+}
+
+enum SmsLanguage {
+  BN
+  EN
+}
+
+enum SmsStatus {
+  SENT
+  FAILED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  phone        String?  @unique
+  passwordHash String
+  role         UserRole
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  teacherPermission TeacherPermission?
+  student           Student?
+  collectedPayments FeePayment[]
+  markedAttendances Attendance[]
+  routinesAsTeacher ClassRoutine[]
+  sentSmsLogs       SmsLog[]
+}
+
+model TeacherPermission {
+  id                String  @id @default(cuid())
+  userId            String  @unique
+  canCollectFee     Boolean @default(false)
+  canTakeAttendance Boolean @default(false)
+  canManageResults  Boolean @default(false)
+  canSendSms        Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model InstitutionSetting {
+  id                     String  @id @default(cuid())
+  nameEn                 String
+  nameBn                 String
+  logoUrl                String?
+  addressEn              String?
+  addressBn              String?
+  phone                  String?
+  smsAutoAttendanceEnabled Boolean @default(true)
+}
+
+model Session {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  isActive Boolean @default(true)
+
+  batches     Batch[]
+  enrollments Enrollment[]
+  attendances Attendance[]
+  routines    ClassRoutine[]
+  exams       Exam[]
+}
+
+model Class {
+  id           String  @id @default(cuid())
+  nameEn       String
+  nameBn       String
+  admissionFee Decimal @db.Decimal(10, 2)
+  monthlyFee   Decimal @db.Decimal(10, 2)
+  orderIndex   Int     @default(0)
+
+  batches     Batch[]
+  subjects    Subject[]
+  enrollments Enrollment[]
+  attendances Attendance[]
+  routines    ClassRoutine[]
+  exams       Exam[]
+}
+
+model Batch {
+  id              String  @id @default(cuid())
+  classId         String
+  sessionId       String
+  nameEn          String
+  nameBn          String
+  scheduleSummary String?
+
+  class       Class          @relation(fields: [classId], references: [id], onDelete: Cascade)
+  session     Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+  attendances Attendance[]
+  routines    ClassRoutine[]
+  exams       Exam[]
+}
+
+model Subject {
+  id           String  @id @default(cuid())
+  classId      String
+  nameEn       String
+  nameBn       String
+  code         String?
+  isCompulsory Boolean @default(true)
+
+  class       Class          @relation(fields: [classId], references: [id], onDelete: Cascade)
+  routines    ClassRoutine[]
+  examSubjects ExamSubject[]
+}
+
+model Student {
+  id               String    @id @default(cuid())
+  userId           String    @unique
+  studentCode      String    @unique
+  nameEn           String
+  nameBn           String
+  dob              DateTime?
+  birthRegNo       String?
+  bloodGroup       String?
+  photoUrl         String?
+  guardianNameEn   String
+  guardianNameBn   String?
+  guardianPhone    String
+  guardianRelation String?
+  addressEn        String?
+  addressBn        String?
+  isActive         Boolean   @default(true)
+
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enrollments    Enrollment[]
+  invoices       FeeInvoice[]
+  payments       FeePayment[]
+  attendances    Attendance[]
+  examMarks      ExamMark[]
+  resultSummaries ExamResultSummary[]
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  studentId  String
+  sessionId  String
+  classId    String
+  batchId    String?
+  rollNumber Int
+  admittedAt DateTime @default(now())
+
+  student  Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  session  Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  class    Class        @relation(fields: [classId], references: [id], onDelete: Cascade)
+  batch    Batch?       @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  invoices FeeInvoice[]
+
+  @@unique([sessionId, classId, batchId, rollNumber])
+}
+
+model FeeInvoice {
+  id           String        @id @default(cuid())
+  invoiceNo    String        @unique
+  studentId    String
+  enrollmentId String
+  type         InvoiceType
+  billingMonth String?
+  totalAmount  Decimal       @db.Decimal(10, 2)
+  paidAmount   Decimal       @default(0) @db.Decimal(10, 2)
+  dueAmount    Decimal       @db.Decimal(10, 2)
+  status       InvoiceStatus @default(UNPAID)
+  dueDate      DateTime
+  createdAt    DateTime      @default(now())
+
+  student    Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  enrollment Enrollment   @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  payments   FeePayment[]
+
+  @@unique([studentId, type, billingMonth])
+}
+
+model FeePayment {
+  id            String        @id @default(cuid())
+  receiptNo     String        @unique
+  invoiceId     String
+  studentId     String
+  amountPaid    Decimal       @db.Decimal(10, 2)
+  paymentMethod PaymentMethod @default(CASH)
+  note          String?
+  collectedById String
+  paidAt        DateTime      @default(now())
+
+  invoice     FeeInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  student     Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  collectedBy User       @relation(fields: [collectedById], references: [id])
+}
+
+model Attendance {
+  id         String           @id @default(cuid())
+  sessionId  String
+  classId    String
+  batchId    String?
+  studentId  String
+  date       DateTime         @db.Date
+  status     AttendanceStatus
+  smsSent    Boolean          @default(false)
+  markedById String
+
+  session  Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  class    Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  batch    Batch?  @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  student  Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  markedBy User    @relation(fields: [markedById], references: [id])
+
+  @@unique([studentId, date])
+}
+
+model ClassRoutine {
+  id        String    @id @default(cuid())
+  sessionId String
+  classId   String
+  batchId   String?
+  subjectId String
+  teacherId String
+  dayOfWeek DayOfWeek
+  startTime String
+  endTime   String
+  roomNo    String?
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  class   Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  batch   Batch?  @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacher User    @relation(fields: [teacherId], references: [id])
+}
+
+model Exam {
+  id          String   @id @default(cuid())
+  sessionId   String
+  classId     String
+  batchId     String?
+  nameEn      String
+  nameBn      String
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  session         Session             @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  class           Class               @relation(fields: [classId], references: [id], onDelete: Cascade)
+  batch           Batch?              @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  subjects        ExamSubject[]
+  resultSummaries ExamResultSummary[]
+}
+
+model ExamSubject {
+  id        String @id @default(cuid())
+  examId    String
+  subjectId String
+  fullMarks Float
+  passMarks Float
+
+  exam    Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  marks   ExamMark[]
+
+  @@unique([examId, subjectId])
+}
+
+model ExamMark {
+  id            String  @id @default(cuid())
+  examSubjectId String
+  studentId     String
+  marksObtained Float
+  gradePoint    Float
+  letterGrade   String
+  isPassed      Boolean
+
+  examSubject ExamSubject @relation(fields: [examSubjectId], references: [id], onDelete: Cascade)
+  student     Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examSubjectId, studentId])
+}
+
+model ExamResultSummary {
+  id          String  @id @default(cuid())
+  examId      String
+  studentId   String
+  totalMarks  Float
+  gpa         Float
+  letterGrade String
+  isPassed    Boolean
+  meritRank   Int?
+
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+}
+
+model SmsLog {
+  id              String           @id @default(cuid())
+  recipientPhone  String
+  recipientType   SmsRecipientType
+  category        SmsCategory
+  language        SmsLanguage
+  messageBody     String
+  gatewayResponse String?
+  status          SmsStatus
+  sentById        String?
+  createdAt       DateTime         @default(now())
+
+  sentBy User? @relation(fields: [sentById], references: [id], onDelete: SetNull)
+}

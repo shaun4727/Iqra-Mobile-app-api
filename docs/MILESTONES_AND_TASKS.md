@@ -1,9 +1,9 @@
 # Backend Milestones & Tasks — Iqra School & Coaching Manager
 
 ## Milestone M0: Project Setup, Database & Auth/RBAC Foundation
-- [ ] **Task 0.1:** Initialize Node.js + TypeScript + Express (or Fastify) project structure, ESLint, Prettier, Zod validation, and environment config (`.env.example`).
+- [x] **Task 0.1:** Initialize Node.js + TypeScript + Express (or Fastify) project structure, ESLint, Prettier, Zod validation, and environment config (`.env.example`).
   - *Acceptance Criteria:* Server starts cleanly (`pnpm dev`), `/health` returns `200 OK`, and TypeScript compiles with zero errors.
-- [ ] **Task 0.2:** Set up PostgreSQL + Prisma ORM with the complete schema from `SCHEMA_AND_API.md` and run initial migration + seed script (creates default Admin account & InstitutionSetting).
+- [x] **Task 0.2:** Set up PostgreSQL + Prisma ORM with the complete schema from `SCHEMA_AND_API.md` and run initial migration + seed script (creates default Admin account & InstitutionSetting).
   - *Acceptance Criteria:* `npx prisma migrate dev` succeeds and seed creates working Admin credentials.
 - [ ] **Task 0.3:** Implement Authentication (`POST /auth/login` using `userId` OR `phone` + `password`, JWT access/refresh tokens) and RBAC middleware (`requireRole`, `requirePermission` for teachers).
   - *Acceptance Criteria:* Admin, permitted Teacher, and Student login work; unauthorized role/permission requests return `403 Forbidden`.

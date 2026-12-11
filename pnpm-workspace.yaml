@@ -1,0 +1,6 @@
+allowBuilds:
+  "@prisma/engines": true
+  esbuild: false
+  prisma: true
+overrides:
+  "@typescript-eslint/typescript-estree>@typescript/native:peer": "^7.0.2"
