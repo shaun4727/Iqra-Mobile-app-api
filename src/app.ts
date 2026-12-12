@@ -12,6 +12,7 @@ import { dashboardRouter } from './modules/dashboard/dashboard.route.js';
 import { attendanceRouter } from './modules/attendance/attendance.route.js';
 import { routineRouter } from './modules/routines/routine.route.js';
 import { examRouter } from './modules/exams/exam.route.js';
+import { smsRouter } from './modules/sms/sms.route.js';
 
 export function createApp() {
   const app = express();
@@ -38,6 +39,7 @@ export function createApp() {
   app.use('/api/attendance', attendanceRouter);
   app.use('/api/routines', routineRouter);
   app.use('/api/exams', examRouter);
+  app.use('/api/sms', smsRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({
