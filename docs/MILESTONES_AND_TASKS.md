@@ -11,15 +11,15 @@
 ## Milestone M1: Academic Setup, Digital Admission & Instant Slips
 - [x] **Task 1.1:** Build CRUD endpoints for Institution Settings, Teacher Management (with granular permissions), Sessions, Classes (with admission & monthly fees), Batches, and Subjects.
   - *Acceptance Criteria:* Admin can create academic hierarchy and assign/revoke teacher permissions; roll uniqueness per session/class/batch is enforced.
-- [ ] **Task 1.2:** Build Digital Admission endpoint (`POST /admissions`) with atomic Prisma transaction creating User, Student (BN/EN), Enrollment, Admission/Monthly FeeInvoices, optional initial FeePayment, and returning structured data for Payment Receipt, Admission Form, and Login Credentials Slip.
+- [x] **Task 1.2:** Build Digital Admission endpoint (`POST /admissions`) with atomic Prisma transaction creating User, Student (BN/EN), Enrollment, Admission/Monthly FeeInvoices, optional initial FeePayment, and returning structured data for Payment Receipt, Admission Form, and Login Credentials Slip.
   - *Acceptance Criteria:* Single API call completes admission, generates unique `studentCode` & password, records partial/full initial payment, and returns all 3 document payloads.
 
 ## Milestone M2: Partial Fee Collection, Automated Monthly Dues & Dashboard
-- [ ] **Task 2.1:** Build Fee Collection (`POST /payments`) supporting partial payments, invoice balance recalculation (`UNPAID` -> `PARTIAL` -> `PAID`), and Dues listing (`GET /invoices`).
+- [x] **Task 2.1:** Build Fee Collection (`POST /payments`) supporting partial payments, invoice balance recalculation (`UNPAID` -> `PARTIAL` -> `PAID`), and Dues listing (`GET /invoices`).
   - *Acceptance Criteria:* Partial payment updates `paidAmount` and `dueAmount` accurately; overpayment is rejected with clear validation error.
-- [ ] **Task 2.2:** Implement Automated Monthly Dues Generator (cron job running 1st day of every month at `00:01 Asia/Dhaka` + idempotent manual trigger endpoint) for all active students.
+- [x] **Task 2.2:** Implement Automated Monthly Dues Generator (cron job running 1st day of every month at `00:01 Asia/Dhaka` + idempotent manual trigger endpoint) for all active students.
   - *Acceptance Criteria:* Running twice in the same month never creates duplicate monthly invoices for the same student.
-- [ ] **Task 2.3:** Build Admin Dashboard Analytics endpoint (`GET /dashboard/summary`) returning fee collections (Today, Last 30 Days, Current Month, Last 6 Months), total dues, active students count, and today's attendance summary.
+- [x] **Task 2.3:** Build Admin Dashboard Analytics endpoint (`GET /dashboard/summary`) returning fee collections (Today, Last 30 Days, Current Month, Last 6 Months), total dues, active students count, and today's attendance summary.
   - *Acceptance Criteria:* Date-range aggregations match database payment and attendance records accurately.
 
 ## Milestone M3: Attendance + BulkSMSBD Auto-Alert, Routine & Results Engine
