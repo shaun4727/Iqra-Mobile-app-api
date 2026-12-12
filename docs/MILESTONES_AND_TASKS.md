@@ -9,7 +9,7 @@
   - *Acceptance Criteria:* Admin, permitted Teacher, and Student login work; unauthorized role/permission requests return `403 Forbidden`.
 
 ## Milestone M1: Academic Setup, Digital Admission & Instant Slips
-- [ ] **Task 1.1:** Build CRUD endpoints for Institution Settings, Teacher Management (with granular permissions), Sessions, Classes (with admission & monthly fees), Batches, and Subjects.
+- [x] **Task 1.1:** Build CRUD endpoints for Institution Settings, Teacher Management (with granular permissions), Sessions, Classes (with admission & monthly fees), Batches, and Subjects.
   - *Acceptance Criteria:* Admin can create academic hierarchy and assign/revoke teacher permissions; roll uniqueness per session/class/batch is enforced.
 - [ ] **Task 1.2:** Build Digital Admission endpoint (`POST /admissions`) with atomic Prisma transaction creating User, Student (BN/EN), Enrollment, Admission/Monthly FeeInvoices, optional initial FeePayment, and returning structured data for Payment Receipt, Admission Form, and Login Credentials Slip.
   - *Acceptance Criteria:* Single API call completes admission, generates unique `studentCode` & password, records partial/full initial payment, and returns all 3 document payloads.

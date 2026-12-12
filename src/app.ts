@@ -6,6 +6,7 @@ import { AppError } from './utils/app-error.js';
 import { settingsRouter } from './modules/settings/settings.route.js';
 import { teachersRouter } from './modules/teachers/teachers.route.js';
 import { academicRouter } from './modules/academic/academic.route.js';
+import { admissionsRouter } from './modules/admissions/admissions.route.js';
 
 export function createApp() {
   const app = express();
@@ -26,6 +27,7 @@ export function createApp() {
   app.use('/api/settings', settingsRouter);
   app.use('/api/teachers', teachersRouter);
   app.use('/api/academic', academicRouter);
+  app.use('/api/admissions', admissionsRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({
