@@ -31,6 +31,13 @@ export const publishExamSchema = z.object({
   isPublished: z.boolean().default(true),
 });
 
+export const importExamSheetSchema = z.object({
+  googleSheetUrl: z.string().trim().url('Valid Google Sheet URL is required').optional(),
+  sheetName: z.string().trim().optional(),
+  batchId: z.string().trim().optional(),
+});
+
 export type CreateExamInput = z.infer<typeof createExamSchema>;
 export type SubmitMarksInput = z.infer<typeof submitMarksSchema>;
 export type PublishExamInput = z.infer<typeof publishExamSchema>;
+export type ImportExamSheetInput = z.infer<typeof importExamSheetSchema>;

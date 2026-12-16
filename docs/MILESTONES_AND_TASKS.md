@@ -23,11 +23,11 @@
   - *Acceptance Criteria:* Date-range aggregations match database payment and attendance records accurately.
 
 ## Milestone M3: Attendance + BulkSMSBD Auto-Alert, Routine & Results Engine
-- [ ] **Task 3.1:** Integrate BulkSMSBD service wrapper (supporting English & Bangla Unicode SMS + `SmsLog` persistence) and build Attendance submission (`POST /attendance/bulk`) with duplicate-SMS prevention guard.
+- [x] **Task 3.1:** Integrate BulkSMSBD service wrapper (supporting English & Bangla Unicode SMS + `SmsLog` persistence) and build Attendance submission (`POST /attendance/bulk`) with duplicate-SMS prevention guard.
   - *Acceptance Criteria:* Submitting attendance sends Present/Absent SMS once per student/date; re-submitting attendance updates status without sending duplicate SMS unless configured.
-- [ ] **Task 3.2:** Build Class Routine CRUD (`CRUD /routines`) linked to Teacher and Student/Guardian views.
+- [x] **Task 3.2:** Build Class Routine CRUD (`CRUD /routines`) linked to Teacher and Student/Guardian views.
   - *Acceptance Criteria:* Teachers see only their assigned schedule; students see their enrolled class/batch routine.
-- [ ] **Task 3.3:** Build Exam & Result Engine (`POST /exams`, `POST /exams/:id/marks`, `PATCH /exams/:id/publish`, `GET /exams/:id/results`) with automatic Subject Grade/GP, Total Marks, Pass/Fail, GPA, Letter Grade, and Merit Rank calculation.
+- [x] **Task 3.3:** Build Exam & Result Engine (`POST /exams`, `POST /exams/:id/marks`, `PATCH /exams/:id/publish`, `GET /exams/:id/results`) with automatic Subject Grade/GP, Total Marks, Pass/Fail, GPA, Letter Grade, and Merit Rank calculation.
   - *Acceptance Criteria:* Failing any compulsory subject sets overall status to Fail (`0.00` GPA); merit rank orders passed students by total marks/GPA.
 
 ## Milestone M4: Targeted/Bulk SMS Center & Final Hardening

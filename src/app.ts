@@ -1,18 +1,19 @@
-import express, { type Request, type Response, type NextFunction } from 'express';
 import cors from 'cors';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
-import { authRouter } from './modules/auth/auth.route.js';
-import { AppError } from './utils/app-error.js';
-import { settingsRouter } from './modules/settings/settings.route.js';
-import { teachersRouter } from './modules/teachers/teachers.route.js';
 import { academicRouter } from './modules/academic/academic.route.js';
 import { admissionsRouter } from './modules/admissions/admissions.route.js';
-import { feesRouter } from './modules/fees/fees.route.js';
-import { dashboardRouter } from './modules/dashboard/dashboard.route.js';
 import { attendanceRouter } from './modules/attendance/attendance.route.js';
-import { routineRouter } from './modules/routines/routine.route.js';
+import { authRouter } from './modules/auth/auth.route.js';
+import { dashboardRouter } from './modules/dashboard/dashboard.route.js';
 import { examRouter } from './modules/exams/exam.route.js';
+import { feesRouter } from './modules/fees/fees.route.js';
+import { routineRouter } from './modules/routines/routine.route.js';
+import { settingsRouter } from './modules/settings/settings.route.js';
 import { smsRouter } from './modules/sms/sms.route.js';
+import studentRoutes from './modules/students/student.route.js';
+import { teachersRouter } from './modules/teachers/teachers.route.js';
+import { AppError } from './utils/app-error.js';
 
 export function createApp() {
   const app = express();
@@ -40,6 +41,7 @@ export function createApp() {
   app.use('/api/routines', routineRouter);
   app.use('/api/exams', examRouter);
   app.use('/api/sms', smsRouter);
+  app.use('/api/students', studentRoutes);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({
