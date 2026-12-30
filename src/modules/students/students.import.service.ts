@@ -1,18 +1,21 @@
-// src/modules/students/students.import.service.ts
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { UserRole } from '../../generated/prisma/enums.js';
 import { prisma } from '../../lib/prisma.js';
 import { AppError } from '../../utils/app-error.js';
 import {
-    parseStudentsCsvBuffer,
-    validateAndMapCsvRow,
-    type ParsedStudentCsvRow,
+  normalizeLabel,
+  parseStudentsCsvBuffer,
+  validateAndMapCsvRow,
+  type ParsedStudentCsvRow,
 } from './students.csv.js';
 import type { ImportStudentsCsvInput } from './students.import.schema.js';
 
 export interface ImportedStudentResult {
   rowNumber: number;
+  sessionId: string;
+  classId: string;
+  className: string;
   rollNumber: number;
   studentId: string;
   studentCode: string;
@@ -64,45 +67,52 @@ export async function importStudentsFromCsv(
   fileBuffer: Buffer,
   input: ImportStudentsCsvInput,
 ) {
-  const [session, schoolClass] = await Promise.all([
-    prisma.session.findUnique({ where: { id: input.sessionId } }),
-    prisma.class.findUnique({ where: { id: input.classId } }),
+  const [sessions, classes, batches, existingEnrollments] = await Promise.all([
+    prisma.session.findMany(),
+    prisma.class.findMany(),
+    prisma.batch.findMany(),
+    prisma.enrollment.findMany({
+      select: { sessionId: true, classId: true, batchId: true, rollNumber: true },
+    }),
   ]);
 
-  if (!session) throw new AppError(404, 'Selected academic session not found.');
-  if (!schoolClass) throw new AppError(404, 'Selected class not found.');
+  const sessionById = new Map(sessions.map((s) => [s.id, s]));
+  const sessionByName = new Map(sessions.map((s) => [normalizeLabel(s.name), s]));
 
-  let targetBatch = input.batchId
-    ? await prisma.batch.findUnique({ where: { id: input.batchId } })
-    : await prisma.batch.findFirst({
-        where: { classId: schoolClass.id, sessionId: session.id },
-        orderBy: { id: 'asc' },
-      });
-
-  if (!targetBatch) {
-    throw new AppError(
-      404,
-      'No batch found for the selected session and class. Please create a batch first.',
-    );
+  const classById = new Map(classes.map((c) => [c.id, c]));
+  const classByName = new Map<string, (typeof classes)[number]>();
+  for (const cls of classes) {
+    if (cls.nameEn) classByName.set(normalizeLabel(cls.nameEn), cls);
+    if (cls.nameBn) classByName.set(normalizeLabel(cls.nameBn), cls);
   }
 
-  if (targetBatch.classId !== schoolClass.id || targetBatch.sessionId !== session.id) {
-    throw new AppError(400, 'Selected batch does not belong to the chosen class and session.');
+  const defaultSession =
+    (input.sessionId ? sessionById.get(input.sessionId) : undefined) ??
+    sessions.find((s) => s.isActive) ??
+    sessions[0];
+
+  const defaultClass = input.classId ? classById.get(input.classId) : undefined;
+
+  if (!defaultSession && sessions.length === 0) {
+    throw new AppError(404, 'No academic session found in database.');
   }
 
   const { rawRows } = parseStudentsCsvBuffer(fileBuffer);
 
-  const existingEnrollments = await prisma.enrollment.findMany({
-    where: {
-      sessionId: session.id,
-      classId: schoolClass.id,
-      batchId: targetBatch.id,
-    },
-    select: { rollNumber: true },
-  });
+  const usedEnrollmentKeys = new Set<string>(
+    existingEnrollments.map(
+      (e) => `${e.sessionId}::${e.classId}::${e.batchId ?? 'null'}::${e.rollNumber}`,
+    ),
+  );
 
-  const usedRolls = new Set<number>(existingEnrollments.map((e) => e.rollNumber));
-  const validRows: ParsedStudentCsvRow[] = [];
+  interface ResolvedRow {
+    item: ParsedStudentCsvRow;
+    session: (typeof sessions)[number];
+    schoolClass: (typeof classes)[number];
+    batchId: string | null;
+  }
+
+  const validRows: ResolvedRow[] = [];
   const errors: ImportRowError[] = [];
 
   for (const raw of rawRows) {
@@ -112,23 +122,62 @@ export async function importStudentsFromCsv(
       continue;
     }
 
-    if (usedRolls.has(mapped.data.rollNumber)) {
+    const rowSession =
+      (mapped.data.sessionName
+        ? sessionById.get(mapped.data.sessionName) ??
+          sessionByName.get(normalizeLabel(mapped.data.sessionName))
+        : undefined) ?? defaultSession;
+
+    if (!rowSession) {
       errors.push({
         rowNumber: raw.rowNumber,
-        reason: `Row ${raw.rowNumber}: Duplicate rollNumber (${mapped.data.rollNumber}) in this session, class, and batch.`,
+        reason: `Row ${raw.rowNumber}: Session not found ("${mapped.data.sessionName ?? ''}").`,
       });
       continue;
     }
 
-    usedRolls.add(mapped.data.rollNumber);
-    validRows.push(mapped.data);
+    const rowClass =
+      (mapped.data.className
+        ? classByName.get(normalizeLabel(mapped.data.className))
+        : undefined) ?? defaultClass;
+
+    if (!rowClass) {
+      errors.push({
+        rowNumber: raw.rowNumber,
+        reason: `Row ${raw.rowNumber}: Class not found ("${mapped.data.className ?? ''}").`,
+      });
+      continue;
+    }
+
+    const resolvedBatchId =
+      input.batchId ??
+      batches.find((b) => b.classId === rowClass.id && b.sessionId === rowSession.id)?.id ??
+      null;
+
+    const enrollKey = `${rowSession.id}::${rowClass.id}::${resolvedBatchId ?? 'null'}::${mapped.data.rollNumber}`;
+    if (usedEnrollmentKeys.has(enrollKey)) {
+      errors.push({
+        rowNumber: raw.rowNumber,
+        reason: `Row ${raw.rowNumber}: Duplicate rollNumber (${mapped.data.rollNumber}) in ${rowClass.nameEn} (${rowSession.name}).`,
+      });
+      continue;
+    }
+
+    usedEnrollmentKeys.add(enrollKey);
+    validRows.push({
+      item: mapped.data,
+      session: rowSession,
+      schoolClass: rowClass,
+      batchId: resolvedBatchId,
+    });
   }
 
   const reservedCodes = new Set<string>();
   const baseStudentCount = await prisma.student.count();
   const createdStudents: ImportedStudentResult[] = [];
 
-  for (const item of validRows) {
+  for (const entry of validRows) {
+    const { item, session, schoolClass, batchId } = entry;
     const studentCode = await generateUniqueStudentCode(
       session.name,
       reservedCodes,
@@ -161,6 +210,7 @@ export async function importStudentsFromCsv(
             guardianNameEn: item.guardianNameEn,
             guardianNameBn: item.guardianNameBn,
             guardianPhone: item.guardianPhone,
+            guardianRelation: item.guardianRelation,
             addressEn: item.addressEn,
             addressBn: item.addressBn,
           },
@@ -171,7 +221,7 @@ export async function importStudentsFromCsv(
             studentId: student.id,
             sessionId: session.id,
             classId: schoolClass.id,
-            batchId: targetBatch!.id,
+            batchId,
             rollNumber: item.rollNumber,
           },
         });
@@ -181,6 +231,9 @@ export async function importStudentsFromCsv(
 
       createdStudents.push({
         rowNumber: item.rowNumber,
+        sessionId: session.id,
+        classId: schoolClass.id,
+        className: schoolClass.nameBn || schoolClass.nameEn,
         rollNumber: item.rollNumber,
         studentId: created.id,
         studentCode: created.studentCode,
@@ -199,9 +252,6 @@ export async function importStudentsFromCsv(
   }
 
   return {
-    session: { id: session.id, name: session.name },
-    class: { id: schoolClass.id, nameEn: schoolClass.nameEn, nameBn: schoolClass.nameBn },
-    batch: { id: targetBatch.id, nameEn: targetBatch.nameEn, nameBn: targetBatch.nameBn },
     totalRows: rawRows.length,
     importedCount: createdStudents.length,
     failedCount: errors.length,

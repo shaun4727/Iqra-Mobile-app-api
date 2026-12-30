@@ -2,6 +2,8 @@ import { AppError } from '../../utils/app-error.js';
 
 export interface ParsedStudentCsvRow {
   rowNumber: number;
+  sessionName: string | null;
+  className: string | null;
   rollNumber: number;
   nameBn: string;
   nameEn: string;
@@ -23,6 +25,13 @@ export function normalizeDigitsToEnglish(input: string): string {
   return input
     .trim()
     .replace(/[০-৯]/g, (ch) => String(BANGLA_DIGITS.indexOf(ch)));
+}
+
+export function normalizeLabel(input: string): string {
+  return normalizeDigitsToEnglish(input)
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function normalizePhone(raw: string): string {
@@ -65,6 +74,14 @@ function parseOptionalDate(raw: string | undefined): Date | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
+function pickValue(values: Record<string, string>, keys: string[]): string {
+  for (const key of keys) {
+    const v = values[key];
+    if (v !== undefined && v.trim() !== '') return v.trim();
+  }
+  return '';
+}
+
 export function parseStudentsCsvBuffer(buffer: Buffer): {
   headers: string[];
   rawRows: Array<{ rowNumber: number; values: Record<string, string> }>;
@@ -99,49 +116,58 @@ export function validateAndMapCsvRow(
   rowNumber: number,
   values: Record<string, string>,
 ): { ok: true; data: ParsedStudentCsvRow } | { ok: false; error: string } {
-  const rollRaw = normalizeDigitsToEnglish(values.roll ?? values.rollNumber ?? '');
+  const rollRaw = normalizeDigitsToEnglish(
+    pickValue(values, ['roll', 'rollNumber', 'roll_number', 'রোল']),
+  );
   const rollNumber = Number.parseInt(rollRaw, 10);
   if (!rollRaw || !Number.isInteger(rollNumber) || rollNumber <= 0) {
-    return { ok: false, error: `Row ${rowNumber}: Invalid or missing roll number ("${values.roll ?? ''}").` };
+    return {
+      ok: false,
+      error: `Row ${rowNumber}: Invalid or missing roll number ("${pickValue(values, ['roll', 'rollNumber', 'রোল'])}").`,
+    };
   }
 
-  const nameBn = (values.nameBn ?? '').trim();
-  const nameEn = (values.nameEn ?? '').trim();
+  const nameBn = pickValue(values, ['nameBn', 'name_bn', 'নাম', 'শিক্ষার্থীর নাম']);
+  const nameEn = pickValue(values, ['nameEn', 'name_en']);
   if (!nameBn && !nameEn) {
     return { ok: false, error: `Row ${rowNumber}: Either nameBn or nameEn is required.` };
   }
 
-  const guardianPhone = normalizePhone(values.guardianPhone ?? '');
-  if (guardianPhone.length < 10) {
-    return {
-      ok: false,
-      error: `Row ${rowNumber}: Valid guardianPhone is required ("${values.guardianPhone ?? ''}").`,
-    };
-  }
+  const sessionRaw = pickValue(values, ['session', 'sessionName', 'session_name', 'sessionId']);
+  const classRaw = pickValue(values, ['class', 'className', 'class_name', 'শ্রেণি']);
 
-  const guardianNameBn = (values.guardianNameBn ?? '').trim() || 'অভিভাবক';
-  const guardianNameEn = (values.guardianNameEn ?? '').trim() || guardianNameBn || 'Guardian';
+  const guardianPhoneRaw = pickValue(values, ['guardianPhone', 'guardian_phone', 'phone']);
+  const guardianPhoneClean = guardianPhoneRaw ? normalizePhone(guardianPhoneRaw) : '';
+  const guardianPhone = guardianPhoneClean.length >= 10 ? guardianPhoneClean : '00000000000';
+
+  const guardianNameBn =
+    pickValue(values, ['guardianNameBn', 'guardian_name_bn']) || 'অভিভাবক';
+  const guardianNameEn =
+    pickValue(values, ['guardianNameEn', 'guardian_name_en']) || guardianNameBn || 'Guardian';
   const finalNameBn = nameBn || nameEn;
   const finalNameEn = nameEn || nameBn;
 
-  const phoneClean = values.phone ? normalizePhone(values.phone) : '';
+  const phoneRaw = pickValue(values, ['phone']);
+  const phoneClean = phoneRaw ? normalizePhone(phoneRaw) : '';
 
   return {
     ok: true,
     data: {
       rowNumber,
+      sessionName: sessionRaw || null,
+      className: classRaw || null,
       rollNumber,
       nameBn: finalNameBn,
       nameEn: finalNameEn,
       guardianPhone,
       guardianNameBn,
       guardianNameEn,
-      guardianRelation: (values.guardianRelation ?? '').trim() || null,
-      dob: parseOptionalDate(values.dob),
-      birthRegNo: (values.birthRegNo ?? '').trim() || null,
-      bloodGroup: (values.bloodGroup ?? '').trim() || null,
-      addressBn: (values.addressBn ?? '').trim() || null,
-      addressEn: (values.addressEn ?? '').trim() || null,
+      guardianRelation: pickValue(values, ['guardianRelation', 'guardian_relation']) || null,
+      dob: parseOptionalDate(pickValue(values, ['dob'])),
+      birthRegNo: pickValue(values, ['birthRegNo', 'birth_reg_no']) || null,
+      bloodGroup: pickValue(values, ['bloodGroup', 'blood_group']) || null,
+      addressBn: pickValue(values, ['addressBn', 'address_bn']) || null,
+      addressEn: pickValue(values, ['addressEn', 'address_en']) || null,
       phone: phoneClean.length >= 10 ? phoneClean : null,
     },
   };

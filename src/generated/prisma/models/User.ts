@@ -207,6 +207,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   teacherPermission?: Prisma.XOR<Prisma.TeacherPermissionNullableScalarRelationFilter, Prisma.TeacherPermissionWhereInput> | null
+  teacherProfile?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   collectedPayments?: Prisma.FeePaymentListRelationFilter
   markedAttendances?: Prisma.AttendanceListRelationFilter
@@ -224,6 +225,7 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   teacherPermission?: Prisma.TeacherPermissionOrderByWithRelationInput
+  teacherProfile?: Prisma.TeacherProfileOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
   collectedPayments?: Prisma.FeePaymentOrderByRelationAggregateInput
   markedAttendances?: Prisma.AttendanceOrderByRelationAggregateInput
@@ -244,6 +246,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   teacherPermission?: Prisma.XOR<Prisma.TeacherPermissionNullableScalarRelationFilter, Prisma.TeacherPermissionWhereInput> | null
+  teacherProfile?: Prisma.XOR<Prisma.TeacherProfileNullableScalarRelationFilter, Prisma.TeacherProfileWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   collectedPayments?: Prisma.FeePaymentListRelationFilter
   markedAttendances?: Prisma.AttendanceListRelationFilter
@@ -289,6 +292,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
@@ -306,6 +310,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
@@ -323,6 +328,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
@@ -340,6 +346,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -529,6 +536,20 @@ export type UserUpdateOneWithoutSentSmsLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentSmsLogsInput, Prisma.UserUpdateWithoutSentSmsLogsInput>, Prisma.UserUncheckedUpdateWithoutSentSmsLogsInput>
 }
 
+export type UserCreateNestedOneWithoutTeacherProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeacherProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeacherProfileInput
+  upsert?: Prisma.UserUpsertWithoutTeacherProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeacherProfileInput, Prisma.UserUpdateWithoutTeacherProfileInput>, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+}
+
 export type UserCreateWithoutTeacherPermissionInput = {
   id?: string
   userId: string
@@ -538,6 +559,7 @@ export type UserCreateWithoutTeacherPermissionInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
@@ -554,6 +576,7 @@ export type UserUncheckedCreateWithoutTeacherPermissionInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
@@ -586,6 +609,7 @@ export type UserUpdateWithoutTeacherPermissionInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
@@ -602,6 +626,7 @@ export type UserUncheckedUpdateWithoutTeacherPermissionInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -619,6 +644,7 @@ export type UserCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
   routinesAsTeacher?: Prisma.ClassRoutineCreateNestedManyWithoutTeacherInput
@@ -635,6 +661,7 @@ export type UserUncheckedCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedCreateNestedManyWithoutTeacherInput
@@ -667,6 +694,7 @@ export type UserUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUpdateManyWithoutTeacherNestedInput
@@ -683,6 +711,7 @@ export type UserUncheckedUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedUpdateManyWithoutTeacherNestedInput
@@ -699,6 +728,7 @@ export type UserCreateWithoutCollectedPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
   routinesAsTeacher?: Prisma.ClassRoutineCreateNestedManyWithoutTeacherInput
@@ -715,6 +745,7 @@ export type UserUncheckedCreateWithoutCollectedPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedCreateNestedManyWithoutTeacherInput
@@ -747,6 +778,7 @@ export type UserUpdateWithoutCollectedPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUpdateManyWithoutTeacherNestedInput
@@ -763,6 +795,7 @@ export type UserUncheckedUpdateWithoutCollectedPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedUpdateManyWithoutTeacherNestedInput
@@ -779,6 +812,7 @@ export type UserCreateWithoutMarkedAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   routinesAsTeacher?: Prisma.ClassRoutineCreateNestedManyWithoutTeacherInput
@@ -795,6 +829,7 @@ export type UserUncheckedCreateWithoutMarkedAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedCreateNestedManyWithoutTeacherInput
@@ -827,6 +862,7 @@ export type UserUpdateWithoutMarkedAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUpdateManyWithoutTeacherNestedInput
@@ -843,6 +879,7 @@ export type UserUncheckedUpdateWithoutMarkedAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedUpdateManyWithoutTeacherNestedInput
@@ -859,6 +896,7 @@ export type UserCreateWithoutRoutinesAsTeacherInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
@@ -875,6 +913,7 @@ export type UserUncheckedCreateWithoutRoutinesAsTeacherInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
@@ -907,6 +946,7 @@ export type UserUpdateWithoutRoutinesAsTeacherInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
@@ -923,6 +963,7 @@ export type UserUncheckedUpdateWithoutRoutinesAsTeacherInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
@@ -939,6 +980,7 @@ export type UserCreateWithoutSentSmsLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileCreateNestedOneWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
@@ -955,6 +997,7 @@ export type UserUncheckedCreateWithoutSentSmsLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
   markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
@@ -987,6 +1030,7 @@ export type UserUpdateWithoutSentSmsLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
@@ -1003,10 +1047,95 @@ export type UserUncheckedUpdateWithoutSentSmsLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  teacherProfile?: Prisma.TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
   routinesAsTeacher?: Prisma.ClassRoutineUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type UserCreateWithoutTeacherProfileInput = {
+  id?: string
+  userId: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teacherPermission?: Prisma.TeacherPermissionCreateNestedOneWithoutUserInput
+  student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  collectedPayments?: Prisma.FeePaymentCreateNestedManyWithoutCollectedByInput
+  markedAttendances?: Prisma.AttendanceCreateNestedManyWithoutMarkedByInput
+  routinesAsTeacher?: Prisma.ClassRoutineCreateNestedManyWithoutTeacherInput
+  sentSmsLogs?: Prisma.SmsLogCreateNestedManyWithoutSentByInput
+}
+
+export type UserUncheckedCreateWithoutTeacherProfileInput = {
+  id?: string
+  userId: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teacherPermission?: Prisma.TeacherPermissionUncheckedCreateNestedOneWithoutUserInput
+  student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  collectedPayments?: Prisma.FeePaymentUncheckedCreateNestedManyWithoutCollectedByInput
+  markedAttendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMarkedByInput
+  routinesAsTeacher?: Prisma.ClassRoutineUncheckedCreateNestedManyWithoutTeacherInput
+  sentSmsLogs?: Prisma.SmsLogUncheckedCreateNestedManyWithoutSentByInput
+}
+
+export type UserCreateOrConnectWithoutTeacherProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+}
+
+export type UserUpsertWithoutTeacherProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeacherProfileInput, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeacherProfileInput, Prisma.UserUncheckedCreateWithoutTeacherProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeacherProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeacherProfileInput, Prisma.UserUncheckedUpdateWithoutTeacherProfileInput>
+}
+
+export type UserUpdateWithoutTeacherProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherPermission?: Prisma.TeacherPermissionUpdateOneWithoutUserNestedInput
+  student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  collectedPayments?: Prisma.FeePaymentUpdateManyWithoutCollectedByNestedInput
+  markedAttendances?: Prisma.AttendanceUpdateManyWithoutMarkedByNestedInput
+  routinesAsTeacher?: Prisma.ClassRoutineUpdateManyWithoutTeacherNestedInput
+  sentSmsLogs?: Prisma.SmsLogUpdateManyWithoutSentByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeacherProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherPermission?: Prisma.TeacherPermissionUncheckedUpdateOneWithoutUserNestedInput
+  student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  collectedPayments?: Prisma.FeePaymentUncheckedUpdateManyWithoutCollectedByNestedInput
+  markedAttendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMarkedByNestedInput
+  routinesAsTeacher?: Prisma.ClassRoutineUncheckedUpdateManyWithoutTeacherNestedInput
+  sentSmsLogs?: Prisma.SmsLogUncheckedUpdateManyWithoutSentByNestedInput
 }
 
 
@@ -1077,6 +1206,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   teacherPermission?: boolean | Prisma.User$teacherPermissionArgs<ExtArgs>
+  teacherProfile?: boolean | Prisma.User$teacherProfileArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   collectedPayments?: boolean | Prisma.User$collectedPaymentsArgs<ExtArgs>
   markedAttendances?: boolean | Prisma.User$markedAttendancesArgs<ExtArgs>
@@ -1121,6 +1251,7 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "passwordHash" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   teacherPermission?: boolean | Prisma.User$teacherPermissionArgs<ExtArgs>
+  teacherProfile?: boolean | Prisma.User$teacherProfileArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   collectedPayments?: boolean | Prisma.User$collectedPaymentsArgs<ExtArgs>
   markedAttendances?: boolean | Prisma.User$markedAttendancesArgs<ExtArgs>
@@ -1135,6 +1266,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     teacherPermission: Prisma.$TeacherPermissionPayload<ExtArgs> | null
+    teacherProfile: Prisma.$TeacherProfilePayload<ExtArgs> | null
     student: Prisma.$StudentPayload<ExtArgs> | null
     collectedPayments: Prisma.$FeePaymentPayload<ExtArgs>[]
     markedAttendances: Prisma.$AttendancePayload<ExtArgs>[]
@@ -1545,6 +1677,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   teacherPermission<T extends Prisma.User$teacherPermissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherPermissionArgs<ExtArgs>>): Prisma.Prisma__TeacherPermissionClient<runtime.Types.Result.GetResult<Prisma.$TeacherPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  teacherProfile<T extends Prisma.User$teacherProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teacherProfileArgs<ExtArgs>>): Prisma.Prisma__TeacherProfileClient<runtime.Types.Result.GetResult<Prisma.$TeacherProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.User$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   collectedPayments<T extends Prisma.User$collectedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   markedAttendances<T extends Prisma.User$markedAttendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$markedAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1996,6 +2129,25 @@ export type User$teacherPermissionArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.TeacherPermissionInclude<ExtArgs> | null
   where?: Prisma.TeacherPermissionWhereInput
+}
+
+/**
+ * User.teacherProfile
+ */
+export type User$teacherProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherProfile
+   */
+  select?: Prisma.TeacherProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherProfile
+   */
+  omit?: Prisma.TeacherProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherProfileInclude<ExtArgs> | null
+  where?: Prisma.TeacherProfileWhereInput
 }
 
 /**

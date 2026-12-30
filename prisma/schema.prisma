@@ -83,6 +83,7 @@ model User {
   updatedAt    DateTime @updatedAt
 
   teacherPermission TeacherPermission?
+  teacherProfile    TeacherProfile?
   student           Student?
   collectedPayments FeePayment[]
   markedAttendances Attendance[]
@@ -365,4 +366,27 @@ model SmsLog {
   createdAt       DateTime         @default(now())
 
   sentBy User? @relation(fields: [sentById], references: [id], onDelete: SetNull)
+}
+
+model TeacherProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  nameEn        String
+  nameBn        String
+  designationEn String   @default("Assistant Teacher")
+  designationBn String   @default("সহকারী শিক্ষক")
+  qualification String?
+  department    String?
+  institution   String?
+  photoUrl      String?
+  portfolioUrl  String?
+  orderIndex    Int      @default(0)
+  isPublic      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([isPublic, orderIndex])
+  @@index([department])
 }

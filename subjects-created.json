@@ -1,0 +1,666 @@
+[
+  {
+    "id": "cmy2ib9c2000e06g5ict6805k",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9do000f06g5pjswy75b",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবী",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9f7000g06g577hl7cup",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9gq000h06g5apg16ocm",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9i8000i06g5xk2g7v9x",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-LEX",
+    "nameEn": "Lexis",
+    "nameBn": "Lexis",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9jw000j06g57t1i9j1s",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9lb000k06g5j0ww3xm2",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9mu000l06g5fyj5kg83",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "code": "C1EV-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9o9000m06g5sm7mbd8h",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9pv000n06g514vl7iw0",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবী",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9re000o06g5zqvh1l0w",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9sx000p06g5kz0ssa0k",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9uh000q06g5f0uw1jpd",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9w4000r06g5yq9bcabw",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9xm000s06g5amsfq8nv",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "code": "C1BV-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ib9zb000t06g5nh38zz3q",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba0u000u06g5rj41wemd",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba2c000v06g5gzl5pbsu",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba3u000w06g5zg80p1es",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba5e000x06g5pbm2e43m",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba71000y06g551abr0x0",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2iba8n000z06g5df08r5h5",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-WB",
+    "nameEn": "Word Book",
+    "nameBn": "ওয়ার্ড বুক",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibaaa001006g52isssj5x",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "code": "C2-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibabr001106g5n9vcr53q",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibada001206g5dqcjwa3f",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibaeq001306g5zh2mg4y0",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibag9001406g5m8ka19du",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibahv001506g5b6zmmy46",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibajh001606g5hlfpwq7y",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "code": "PLY-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibal0001706g5o5torb9h",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibami001806g5blshrpdw",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibao9001906g5y56lsykr",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibaqr001a06g5yjlnzwc6",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibatg001b06g5pr1hn8w9",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibav1001c06g543b5gs8v",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "code": "PLYB-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibawp001d06g5ea3fl156",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibayb001e06g5qyvgb76q",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibazu001f06g5z5c7sq6s",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb1j001g06g5yrdrxhyv",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb36001h06g5war5lm4n",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb4u001i06g5y3dmhjcx",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb6j001j06g5oxzixq65",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "code": "NUREV-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb8a001k06g5wszhil4o",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibb9t001l06g5kja22kv2",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-ARB",
+    "nameEn": "Arabic",
+    "nameBn": "আরবি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbbi001m06g5re0in8d8",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbdz001n06g5veer0r3q",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbg4001o06g5ijwu2qzg",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-GK",
+    "nameEn": "General Knowledge",
+    "nameBn": "সাধারণ জ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbhu001p06g5e2o5cu62",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-DRW",
+    "nameEn": "Drawing",
+    "nameBn": "অঙ্কন",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbjk001q06g5pgmuwgo8",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "code": "NURBV-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbl2001r06g56mbbwjb8",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbmo001s06g5nyitnka5",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbo7001t06g5u60vwfb3",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbpq001u06g5w5nijt7w",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-SCI",
+    "nameEn": "Science",
+    "nameBn": "বিজ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbra001v06g50ix02ydh",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-BGS",
+    "nameEn": "Bangladesh and Global Studies",
+    "nameBn": "বিশ্ব পরিচয়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbss001w06g5emzya929",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-ISL",
+    "nameEn": "Islam Education",
+    "nameBn": "ইসলাম শিক্ষা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbuc001x06g5u2yk1nki",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "code": "C3-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbvy001y06g5pxcbxme2",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-BAN",
+    "nameEn": "Bangla",
+    "nameBn": "বাংলা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbxi001z06g51drpoid5",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-ENG",
+    "nameEn": "English",
+    "nameBn": "ইংরেজি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibbz2002006g57ly8mf4n",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc0k002106g5dndjlte8",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-SCI",
+    "nameEn": "Science",
+    "nameBn": "বিজ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc22002206g53anvc7vn",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-BGS",
+    "nameEn": "Bangladesh and Global Studies",
+    "nameBn": "বিশ্ব পরিচয়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc3l002306g5te01ldsj",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-ISL",
+    "nameEn": "Islam Education",
+    "nameBn": "ইসলাম শিক্ষা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc55002406g5byo52h13",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "code": "C5-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc6s002506g5aaq8fh1c",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-BAN1",
+    "nameEn": "Bangla 1st Paper",
+    "nameBn": "বাংলা ১ম",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc8b002606g5i5slxbfd",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-BAN2",
+    "nameEn": "Bangla 2nd Paper",
+    "nameBn": "বাংলা ২য়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibc9r002706g5pdbabdk5",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-ENG1",
+    "nameEn": "English 1st Paper",
+    "nameBn": "ইংরেজি ১ম",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcbc002806g58ez7w5tm",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-ENG2",
+    "nameEn": "English 2nd Paper",
+    "nameBn": "ইংরেজি ২য়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibccy002906g5w9xef2xf",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcek002a06g51lo5ctie",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-BGS",
+    "nameEn": "Bangladesh and Global Studies",
+    "nameBn": "বিশ্ব পরিচয়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcg6002b06g5j5jdbxer",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-SCI",
+    "nameEn": "Science",
+    "nameBn": "বিজ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibchs002c06g57cttn3rk",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-ISL",
+    "nameEn": "Islam Education",
+    "nameBn": "ইসলাম শিক্ষা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcjh002d06g5kzpvce9a",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-ICT",
+    "nameEn": "ICT",
+    "nameBn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcl3002e06g5khywnb1y",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "code": "C6-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcml002f06g5ebr4dabo",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-BAN1",
+    "nameEn": "Bangla 1st Paper",
+    "nameBn": "বাংলা ১ম",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibco8002g06g51it3kp66",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-BAN2",
+    "nameEn": "Bangla 2nd Paper",
+    "nameBn": "বাংলা ২য়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcpu002h06g55kafyb4m",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-ENG1",
+    "nameEn": "English 1st Paper",
+    "nameBn": "ইংরেজি ১ম",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcri002i06g53vls5nbh",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-ENG2",
+    "nameEn": "English 2nd Paper",
+    "nameBn": "ইংরেজি ২য়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcsz002j06g5ighyiizx",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-MAT",
+    "nameEn": "Mathematics",
+    "nameBn": "গণিত",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcuj002k06g51mdxjrdx",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-BGS",
+    "nameEn": "Bangladesh and Global Studies",
+    "nameBn": "বিশ্ব পরিচয়",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcw2002l06g5jovynty6",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-SCI",
+    "nameEn": "Science",
+    "nameBn": "বিজ্ঞান",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcxp002m06g51uojwzg8",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-ISL",
+    "nameEn": "Islam Education",
+    "nameBn": "ইসলাম শিক্ষা",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibcz7002n06g5tiu39mvf",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-ICT",
+    "nameEn": "ICT",
+    "nameBn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+    "isCompulsory": true
+  },
+  {
+    "id": "cmy2ibd0t002o06g5pa5ygl52",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "code": "C7-SPK",
+    "nameEn": "Spoken English",
+    "nameBn": "Spoken",
+    "isCompulsory": true
+  }
+]

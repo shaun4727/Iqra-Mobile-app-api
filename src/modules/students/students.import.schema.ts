@@ -1,9 +1,8 @@
-// src/modules/students/students.import.schema.ts
 import { z } from 'zod';
 
 export const importStudentsCsvSchema = z.object({
-  sessionId: z.string().trim().min(1, 'Session ID is required'),
-  classId: z.string().trim().min(1, 'Class ID is required'),
+  sessionId: z.string().trim().optional(),
+  classId: z.string().trim().optional(),
   batchId: z.string().trim().optional(),
 });
 

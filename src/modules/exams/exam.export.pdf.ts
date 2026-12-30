@@ -273,7 +273,7 @@ export async function buildExamResultPdfBuffer(params: {
 
     doc.on('data', (chunk: Buffer) => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks)));
-    doc.on('error', (err:any) => reject(err));
+    doc.on('error', (err:Error) => reject(err));
 
     const fontName = attachBengaliFont(doc);
 

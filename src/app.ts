@@ -12,7 +12,8 @@ import { routineRouter } from './modules/routines/routine.route.js';
 import { settingsRouter } from './modules/settings/settings.route.js';
 import { smsRouter } from './modules/sms/sms.route.js';
 import studentRoutes from './modules/students/student.route.js';
-import { teachersRouter } from './modules/teachers/teachers.route.js';
+import { studentImportRouter } from './modules/students/students.import.routes.js';
+import { teachersDirectoryRouter, teachersRouter } from './modules/teachers/teachers.route.js';
 import { AppError } from './utils/app-error.js';
 
 export function createApp() {
@@ -42,6 +43,9 @@ export function createApp() {
   app.use('/api/exams', examRouter);
   app.use('/api/sms', smsRouter);
   app.use('/api/students', studentRoutes);
+  app.use('/api/students', studentImportRouter);
+  app.use('/api/teachers/directory', teachersDirectoryRouter);
+  app.use('/api/teachers', teachersRouter);
 
   app.use((_req: Request, res: Response) => {
     res.status(404).json({

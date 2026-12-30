@@ -1,12 +1,12 @@
-import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { prisma } from '../../lib/prisma.js';
+import crypto from 'node:crypto';
 import {
   InvoiceStatus,
   InvoiceType,
   PaymentMethod,
   UserRole,
 } from '../../generated/prisma/enums.js';
+import { prisma } from '../../lib/prisma.js';
 import { AppError } from '../../utils/app-error.js';
 import type { CreateAdmissionInput } from './admissions.schema.js';
 

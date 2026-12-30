@@ -68,7 +68,8 @@ export const ModelName = {
   ExamSubject: 'ExamSubject',
   ExamMark: 'ExamMark',
   ExamResultSummary: 'ExamResultSummary',
-  SmsLog: 'SmsLog'
+  SmsLog: 'SmsLog',
+  TeacherProfile: 'TeacherProfile'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -337,6 +338,27 @@ export const SmsLogScalarFieldEnum = {
 } as const
 
 export type SmsLogScalarFieldEnum = (typeof SmsLogScalarFieldEnum)[keyof typeof SmsLogScalarFieldEnum]
+
+
+export const TeacherProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  nameEn: 'nameEn',
+  nameBn: 'nameBn',
+  designationEn: 'designationEn',
+  designationBn: 'designationBn',
+  qualification: 'qualification',
+  department: 'department',
+  institution: 'institution',
+  photoUrl: 'photoUrl',
+  portfolioUrl: 'portfolioUrl',
+  orderIndex: 'orderIndex',
+  isPublic: 'isPublic',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeacherProfileScalarFieldEnum = (typeof TeacherProfileScalarFieldEnum)[keyof typeof TeacherProfileScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -131,3 +131,8 @@ export type ExamResultSummary = Prisma.ExamResultSummaryModel
  * 
  */
 export type SmsLog = Prisma.SmsLogModel
+/**
+ * Model TeacherProfile
+ * 
+ */
+export type TeacherProfile = Prisma.TeacherProfileModel

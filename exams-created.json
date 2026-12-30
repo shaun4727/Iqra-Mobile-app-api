@@ -1,0 +1,79 @@
+[
+  {
+    "classLabel": "Class 1 (EV)",
+    "classId": "cmy06xitw00220mg5f9gg0duj",
+    "examId": "cmy2ihzzc002p06g5h2vxb5fj",
+    "nameEn": "Annual Exam 2026 (Class 1 English Version)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (প্রথম - ইংরেজি ভার্সন)"
+  },
+  {
+    "classLabel": "Class 1 (BV)",
+    "classId": "cmy06ych000230mg5qup67mxl",
+    "examId": "cmy2ii016002y06g5x7n99nhp",
+    "nameEn": "Annual Exam 2026 (Class 1 Bangla Version)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (প্রথম - বাংলা ভার্সন)"
+  },
+  {
+    "classLabel": "Class 2",
+    "classId": "cmy074xj7002c0mg539zf9fww",
+    "examId": "cmy2ii02v003606g56i7hczaw",
+    "nameEn": "Annual Exam 2026 (Class 2)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (দ্বিতীয়)"
+  },
+  {
+    "classLabel": "Play",
+    "classId": "cmy0711i300240mg5lvzgpvfj",
+    "examId": "cmy2ii04f003f06g58n2uubm4",
+    "nameEn": "Annual Exam 2026 (Play)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (প্লে)"
+  },
+  {
+    "classLabel": "Play B",
+    "classId": "cmy073ma500250mg56acxgukk",
+    "examId": "cmy2ii063003m06g5ky76xmdx",
+    "nameEn": "Annual Exam 2026 (Play B)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (প্লে বি)"
+  },
+  {
+    "classLabel": "Nursery (EV)",
+    "classId": "cmy073n0100260mg55fy5kdlf",
+    "examId": "cmy2ii07o003t06g5f160v5ev",
+    "nameEn": "Annual Exam 2026 (Nursery English Version)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (নার্সারি - ইংরেজি ভার্সন)"
+  },
+  {
+    "classLabel": "Nursery (BV)",
+    "classId": "cmy073n9h00270mg5rz62i18l",
+    "examId": "cmy2ii09a004106g5tz30liyv",
+    "nameEn": "Annual Exam 2026 (Nursery Bangla Version)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (নার্সারি - বাংলা ভার্সন)"
+  },
+  {
+    "classLabel": "Class 3",
+    "classId": "cmy073nl000280mg59hlqssxb",
+    "examId": "cmy2ii0az004906g58yzzkpe2",
+    "nameEn": "Annual Exam 2026 (Class 3)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (তৃতীয়)"
+  },
+  {
+    "classLabel": "Class 5",
+    "classId": "cmy073nvb00290mg5n8457p1v",
+    "examId": "cmy2ii0co004h06g52e55ipb0",
+    "nameEn": "Annual Exam 2026 (Class 5)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (পঞ্চম)"
+  },
+  {
+    "classLabel": "Class 6",
+    "classId": "cmy074d20002a0mg5bkdt7ekj",
+    "examId": "cmy2ii0eg004p06g5yfrngzi9",
+    "nameEn": "Annual Exam 2026 (Class 6)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (ষষ্ঠ)"
+  },
+  {
+    "classLabel": "Class 7",
+    "classId": "cmy074dpk002b0mg5cjff0omb",
+    "examId": "cmy2ii0g0005006g5qm2b5xze",
+    "nameEn": "Annual Exam 2026 (Class 7)",
+    "nameBn": "বার্ষিক পরীক্ষা ২০২৬ (সপ্তম)"
+  }
+]

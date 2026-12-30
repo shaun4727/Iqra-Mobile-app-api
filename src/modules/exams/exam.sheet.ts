@@ -10,7 +10,7 @@ export function normalizeDigitsToEnglish(input: string): string {
 }
 
 /**
- * আপনার নির্ধারিত নিয়ম: ফাঁকা বা অবৈধ নম্বরকে 0 হিসেবে গণ্য করবে।
+ * আপনার নির্ধারিত নিয়ম: ফাঁকা বা অবৈধ নম্বরকে 0 হিসেবে গণ্য করবে।
  */
 export function parseMarkOrZero(raw: unknown): number {
   if (raw === null || raw === undefined) return 0;
@@ -63,7 +63,18 @@ export function readMatrixFromWorkbookBuffer(
   buffer: Buffer,
   sheetName?: string,
 ): unknown[][] {
-  const workbook = XLSX.read(buffer, { type: 'buffer' });
+  const isExcelBinary =
+    buffer.length >= 2 &&
+    ((buffer[0] === 0x50 && buffer[1] === 0x4b) || // .xlsx (PK ZIP)
+      (buffer[0] === 0xd0 && buffer[1] === 0xcf)); // .xls (OLE2)
+
+  const workbook = isExcelBinary
+    ? XLSX.read(buffer, { type: 'buffer' })
+    : XLSX.read(buffer.toString('utf8').replace(/^\uFEFF/, ''), {
+        type: 'string',
+        codepage: 65001,
+      });
+
   const targetSheetName =
     sheetName && workbook.SheetNames.includes(sheetName)
       ? sheetName

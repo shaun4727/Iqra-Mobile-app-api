@@ -1,5 +1,6 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import multer from 'multer';
+import { prisma } from '../../lib/prisma.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { requireTeacherPermission } from '../../middlewares/rbac.middleware.js';
 import { AppError } from '../../utils/app-error.js';
@@ -201,6 +202,34 @@ examRouter.get(
         `attachment; filename="exam-${template}-${examId}.pdf"`,
       );
       res.status(200).send(buffer);
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
+
+examRouter.get(
+  '/',
+  authenticate,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const classId = typeof req.query.classId === 'string' ? req.query.classId : undefined;
+      const sessionId = typeof req.query.sessionId === 'string' ? req.query.sessionId : undefined;
+
+      const exams = await prisma.exam.findMany({
+        where: {
+          ...(classId ? { classId } : {}),
+          ...(sessionId ? { sessionId } : {}),
+        },
+        include: {
+          class: { select: { id: true, nameBn: true, nameEn: true } },
+          session: { select: { id: true, name: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+      });
+
+      res.status(200).json({ success: true, data: exams });
     } catch (err) {
       next(err);
     }

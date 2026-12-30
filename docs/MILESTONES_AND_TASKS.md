@@ -1,37 +1,42 @@
-# Backend Milestones & Tasks — Iqra School & Coaching Manager
+আপনার সর্বশেষ UI মকআপের (`Gemini_Generated_Image_71db5d29b56ff821.jpeg`) সাথে মিলিয়ে ব্যাকএন্ড (`iqra-school-api`) থেকে মোবাইল/ওয়েব অ্যাপ (`iqra-school-mobile` / `iqra-school-web`) পর্যন্ত **শিক্ষক তালিকা (Teachers Directory)** পেজটি সম্পন্ন করার জন্য ধাপে ধাপে মাইলস্টোন ও টাস্ক তালিকা নিচে দেওয়া হলো। এই মকআপে হেডার (`শিক্ষক তালিকা`), সবুজ ব্যানার (`শিক্ষক ও স্টাফ পরিচিতি`), বিভাগ/পদবি চিপ ফিল্টার, সার্চ ইনপুট + `খুঁজুন` বাটন, অধ্যক্ষের হাইলাইটেড কার্ড (`অধ্যক্ষ / Principal` ব্যাজ ও `যোগাযোগ` অ্যাকশন), সাধারণ শিক্ষক কার্ড, এবং নিচে ভাসমান `মেনু | শিক্ষক তালিকা` পিল বার রয়েছে।
 
-## Milestone M0: Project Setup, Database & Auth/RBAC Foundation
-- [x] **Task 0.1:** Initialize Node.js + TypeScript + Express (or Fastify) project structure, ESLint, Prettier, Zod validation, and environment config (`.env.example`).
-  - *Acceptance Criteria:* Server starts cleanly (`pnpm dev`), `/health` returns `200 OK`, and TypeScript compiles with zero errors.
-- [x] **Task 0.2:** Set up PostgreSQL + Prisma ORM with the complete schema from `SCHEMA_AND_API.md` and run initial migration + seed script (creates default Admin account & InstitutionSetting).
-  - *Acceptance Criteria:* `npx prisma migrate dev` succeeds and seed creates working Admin credentials.
-- [x] **Task 0.3:** Implement Authentication (`POST /auth/login` using `userId` OR `phone` + `password`, JWT access/refresh tokens) and RBAC middleware (`requireRole`, `requirePermission` for teachers).
-  - *Acceptance Criteria:* Admin, permitted Teacher, and Student login work; unauthorized role/permission requests return `403 Forbidden`.
+---
 
-## Milestone M1: Academic Setup, Digital Admission & Instant Slips
-- [x] **Task 1.1:** Build CRUD endpoints for Institution Settings, Teacher Management (with granular permissions), Sessions, Classes (with admission & monthly fees), Batches, and Subjects.
-  - *Acceptance Criteria:* Admin can create academic hierarchy and assign/revoke teacher permissions; roll uniqueness per session/class/batch is enforced.
-- [x] **Task 1.2:** Build Digital Admission endpoint (`POST /admissions`) with atomic Prisma transaction creating User, Student (BN/EN), Enrollment, Admission/Monthly FeeInvoices, optional initial FeePayment, and returning structured data for Payment Receipt, Admission Form, and Login Credentials Slip.
-  - *Acceptance Criteria:* Single API call completes admission, generates unique `studentCode` & password, records partial/full initial payment, and returns all 3 document payloads.
+### মাইলস্টোন ১: ডেটা ও অ্যাসেট যাচাই (Ground Truth Lock)
 
-## Milestone M2: Partial Fee Collection, Automated Monthly Dues & Dashboard
-- [x] **Task 2.1:** Build Fee Collection (`POST /payments`) supporting partial payments, invoice balance recalculation (`UNPAID` -> `PARTIAL` -> `PAID`), and Dues listing (`GET /invoices`).
-  - *Acceptance Criteria:* Partial payment updates `paidAmount` and `dueAmount` accurately; overpayment is rejected with clear validation error.
-- [x] **Task 2.2:** Implement Automated Monthly Dues Generator (cron job running 1st day of every month at `00:01 Asia/Dhaka` + idempotent manual trigger endpoint) for all active students.
-  - *Acceptance Criteria:* Running twice in the same month never creates duplicate monthly invoices for the same student.
-- [x] **Task 2.3:** Build Admin Dashboard Analytics endpoint (`GET /dashboard/summary`) returning fee collections (Today, Last 30 Days, Current Month, Last 6 Months), total dues, active students count, and today's attendance summary.
-  - *Acceptance Criteria:* Date-range aggregations match database payment and attendance records accurately.
+* **টাস্ক ১.১ — শিক্ষক তালিকা ও বানান লক করা:** প্যানেল থেকে সংগৃহীত শিক্ষকদের (অধ্যক্ষ Monsur Ahmed সহ) বাংলা/ইংরেজি নাম, পদবি, যোগ্যতা, বিভাগ ও প্রতিষ্ঠান যাচাই করুন; বিশেষ করে ঝাপসা থাকা এন্ট্রি (যেমন `Mousumi Akter`) ও মোট সংখ্যার (ছবিতে `১২ জন` দেখাচ্ছে—আসল DB কাউন্টের সাথে মিলিয়ে নিন) অসঙ্গতি দূর করুন।
 
-## Milestone M3: Attendance + BulkSMSBD Auto-Alert, Routine & Results Engine
-- [x] **Task 3.1:** Integrate BulkSMSBD service wrapper (supporting English & Bangla Unicode SMS + `SmsLog` persistence) and build Attendance submission (`POST /attendance/bulk`) with duplicate-SMS prevention guard.
-  - *Acceptance Criteria:* Submitting attendance sends Present/Absent SMS once per student/date; re-submitting attendance updates status without sending duplicate SMS unless configured.
-- [x] **Task 3.2:** Build Class Routine CRUD (`CRUD /routines`) linked to Teacher and Student/Guardian views.
-  - *Acceptance Criteria:* Teachers see only their assigned schedule; students see their enrolled class/batch routine.
-- [x] **Task 3.3:** Build Exam & Result Engine (`POST /exams`, `POST /exams/:id/marks`, `PATCH /exams/:id/publish`, `GET /exams/:id/results`) with automatic Subject Grade/GP, Total Marks, Pass/Fail, GPA, Letter Grade, and Merit Rank calculation.
-  - *Acceptance Criteria:* Failing any compulsory subject sets overall status to Fail (`0.00` GPA); merit rank orders passed students by total marks/GPA.
 
-## Milestone M4: Targeted/Bulk SMS Center & Final Hardening
-- [ ] **Task 4.1:** Build Targeted & Bulk SMS endpoint (`POST /sms/send`) supporting individual student, class, batch, teacher/staff, and custom promotional number lists, plus `GET /sms/logs`.
-  - *Acceptance Criteria:* Bulk SMS logs every recipient and gateway status; respects `CAN_SEND_SMS` permission for teachers.
-- [ ] **Task 4.2:** Final API validation, error handling standardization, rate limiting, and `HANDOVER.md` documentation for Mobile (`iqra-school-mobile`) and Web (`iqra-school-web`) integration.
-  - *Acceptance Criteria:* All endpoints return consistent JSON envelopes and documented error codes.
+* **টাস্ক ১.২ — ছবির ম্যাপিং ও `portfolioUrl` সংগ্রহ:** প্রতিটি শিক্ষকের ফাইলের সাথে `userId` / `nameEn` মিলিয়ে `photoUrl` ঠিক করুন এবং যাঁদের পোর্টফোলিও লিংক আছে তাঁদের জন্য বৈধ `http://`/`https://` `portfolioUrl` সংগ্রহ করুন (না থাকলে `null`)।
+* **Exit Criteria:** কোনো অনুমানকৃত নাম, ছবি বা `TBD` ফিল্ড থাকবে না।
+
+### মাইলস্টোন ২: ডাটাবেস স্কিমা ও সিডিং (Backend — Prisma/PostgreSQL)
+
+* **টাস্ক ২.১ — মাইগ্রেশন:** `prisma/schema.prisma`-এ `TeacherProfile` (`portfolioUrl`, `orderIndex`, `isPublic` সহ) এবং `Subject.marks` রিলেশন রেখে `prisma migrate dev` + `prisma generate` চালান।
+* **টাস্ক ২.২ — Idempotent Seed:** `User` (`role: TEACHER`), `TeacherPermission` এবং `TeacherProfile` upsert করার সিড স্ক্রিপ্ট চালান।
+* **Exit Criteria:** DB-তে সব শিক্ষক প্রোফাইল ও `orderIndex` (অধ্যক্ষ শীর্ষে) বিদ্যমান থাকবে।
+
+### মাইলস্টোন ৩: API চুক্তি ও RBAC গার্ড (Backend — Node/Express)
+
+* **টাস্ক ৩.১ — `GET /api/teachers/directory`:** `isPublic = true`, `orderIndex` ক্রমে সাজানো, `department` ও `search` ফিল্টারসহ রিড-অনলি রেসপন্স (`nameEn`, `nameBn`, `designationEn`, `designationBn`, `qualification`, `department`, `institution`, `photoUrl`, `portfolioUrl`) দিন।
+* **টাস্ক ৩.২ — সংবেদনশীল ফিল্ড ব্লক:** `GET /api/teachers/directory` থেকে `passwordHash`, `phone`, `userId`, এবং `TeacherPermission` বাদ দিন; `POST`/`PATCH /api/teachers` এ Zod দিয়ে `portfolioUrl` ভ্যালিডেট করুন।
+* **টাস্ক ৩.৩ — Role Smoke Test:** `curl` দিয়ে `ADMIN`, `TEACHER`, ও `STUDENT` টোকেনে `/api/teachers/directory` এবং `403` গার্ড যাচাই করুন।
+* **Exit Criteria:** সব রোলের HTTP স্ট্যাটাস ও রেসপন্স শেপ চুক্তি অনুযায়ী পাস হবে।
+
+### মাইলস্টোন ৪: UI লেআউট ও কম্পোনেন্ট বিল্ড (App UI — Expo/React Native)
+
+* **টাস্ক ৪.১ — থিম ও শেল:** সবুজ ব্যানার, বিভাগ/পদবি চিপ, `খুঁজুন` বার, কাউন্ট হেডার (`মোট শিক্ষক: ...`) এবং নিচের `মেনু | শিক্ষক তালিকা` পিল বারের সাথে স্ক্রিন কাঠামো তৈরি করুন।
+
+
+* **টাস্ক ৪.২ — Principal ও Teacher কার্ড:** অধ্যক্ষের কার্ডে সবুজ বর্ডার, `অধ্যক্ষ / Principal` ব্যাজ ও `যোগাযোগ` বাটন রাখুন; অন্যান্য কার্ডে ছবি, নাম, যোগ্যতা, বিভাগ ও প্রতিষ্ঠান দেখান।
+
+
+* **টাস্ক ৪.৩ — Conditional Portfolio Action:** `portfolioUrl` থাকলে কার্ড/বিস্তারিত ভিউতে লিংক ওপেন করার অ্যাকশন দেখান (নইলে লুকান); ছবি ব্যর্থ হলে ইনিশিয়াল ফলব্যাক দিন।
+* **Exit Criteria:** বাংলা/ইংরেজি টেক্সটে ওভারফ্লো বা ক্র্যাশ ছাড়া কার্ডগুলো রেন্ডার হবে।
+
+### মাইলস্টোন ৫: এন্ড-টু-এন্ড API কানেক্টিভিটি ও QA
+
+* **টাস্ক ৫.১ — স্টেট ও ফিল্টার সিঙ্ক:** `GET /api/teachers/directory?department=...&search=...` যুক্ত করে লোডিং, এম্পটি স্টেট, এরর ব্যানার ও পুল-টু-রিফ্রেশ যাচাই করুন।
+* **টাস্ক ৫.২ — `যোগাযোগ` অ্যাকশন যাচাই:** `ADMIN` ভিউতে ফোন/পারমিশন ম্যানেজমেন্টে এবং `TEACHER`/`STUDENT` ভিউতে নিরাপদ কন্ট্যাক্ট/ডিরেক্টরি সীমায় আচরণ নিশ্চিত করুন।
+* **টাস্ক ৫.৩ — রিগ্রেশন চেক:** অ্যাপ রিস্টার্টের পর লগইন, রুটিন, শিক্ষার্থী তালিকা (`403` নন-অ্যাডমিনে) এবং শিক্ষক তালিকা একসাথে যাচাই করুন।
+* **Exit Criteria:** কোনো হার্ডকোডেড ডামি অ্যারে ছাড়া লাইভ API থেকে পূর্ণ তালিকা লোড ও ফিল্টার হবে।

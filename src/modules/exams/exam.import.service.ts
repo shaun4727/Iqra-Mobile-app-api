@@ -2,10 +2,10 @@ import { prisma } from '../../lib/prisma.js';
 import { AppError } from '../../utils/app-error.js';
 import { recalculateExamResults } from './exam.service.js';
 import {
-    fetchPublicGoogleSheetBuffer,
-    normalizeDigitsToEnglish,
-    parseMarkOrZero,
-    readMatrixFromWorkbookBuffer,
+  fetchPublicGoogleSheetBuffer,
+  normalizeDigitsToEnglish,
+  parseMarkOrZero,
+  readMatrixFromWorkbookBuffer,
 } from './exam.sheet.js';
 
 interface MatchedSubjectColumn {
@@ -150,7 +150,7 @@ export async function importExamMarksFromSource(
   }
 
   const matrix = readMatrixFromWorkbookBuffer(sourceBuffer, options.sheetName);
-
+console.log('MATRIX_HEAD:', matrix.slice(0, 5))
   const enrollmentWhere: {
     sessionId: string;
     classId: string;
